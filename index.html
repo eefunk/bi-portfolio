@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eden Funk | Business Intelligence Portfolio</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2128;
+    --border: rgba(255,255,255,0.08);
+    --blue: #0078d4;
+    --blue-light: #2899f5;
+    --teal: #00b4d8;
+    --green: #3fb950;
+    --red: #f85149;
+    --yellow: #e3b341;
+    --purple: #bc8cff;
+    --text: #e6edf3;
+    --subtext: #8b949e;
+    --card-glow: rgba(0,120,212,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px; height: 64px;
+    background: rgba(13,17,23,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-size: 18px; font-weight: 700; letter-spacing: -0.3px;
+    background: linear-gradient(90deg, #fff 0%, var(--blue-light) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a { color: var(--subtext); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta { background: var(--blue); color: #fff; border: none; padding: 8px 20px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+  .nav-cta:hover { background: var(--blue-light); }
+
+  .hero { padding: 160px 48px 100px; display: flex; align-items: center; gap: 80px; max-width: 1200px; margin: 0 auto; position: relative; }
+  .hero::before { content: ''; position: absolute; top: 80px; left: -100px; right: -100px; bottom: -50px; background: radial-gradient(ellipse 60% 50% at 30% 40%, rgba(0,120,212,0.12) 0%, transparent 70%); pointer-events: none; }
+  .hero-text { flex: 1; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(0,120,212,0.15); border: 1px solid rgba(0,120,212,0.3); color: var(--blue-light); font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; padding: 5px 12px; border-radius: 20px; margin-bottom: 20px; }
+  .hero-eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--blue-light); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .hero h1 { font-size: 56px; font-weight: 800; line-height: 1.1; letter-spacing: -1.5px; margin-bottom: 20px; }
+  .hero h1 span { color: var(--blue-light); }
+  .hero-sub { font-size: 18px; color: var(--subtext); line-height: 1.7; max-width: 480px; margin-bottom: 36px; }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-primary { background: var(--blue); color: #fff; padding: 12px 28px; border-radius: 8px; font-weight: 600; font-size: 14px; text-decoration: none; transition: all 0.2s; border: 1px solid transparent; }
+  .btn-primary:hover { background: var(--blue-light); transform: translateY(-1px); }
+  .btn-ghost { background: transparent; color: var(--text); padding: 12px 28px; border-radius: 8px; font-weight: 600; font-size: 14px; text-decoration: none; border: 1px solid var(--border); transition: all 0.2s; }
+  .btn-ghost:hover { border-color: var(--blue); color: var(--blue-light); }
+  .hero-stats { display: flex; gap: 40px; }
+  .stat-item { text-align: center; }
+  .stat-num { font-size: 28px; font-weight: 800; color: var(--blue-light); }
+  .stat-label { font-size: 12px; color: var(--subtext); font-weight: 500; margin-top: 2px; }
+
+  section { padding: 80px 48px; max-width: 1240px; margin: 0 auto; }
+  .section-tag { display: inline-flex; align-items: center; gap: 8px; color: var(--blue-light); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px; }
+  .section-tag::before { content: ''; display: block; width: 20px; height: 2px; background: var(--blue-light); }
+  h2.section-title { font-size: 36px; font-weight: 800; letter-spacing: -0.8px; margin-bottom: 8px; line-height: 1.2; }
+  .section-desc { color: var(--subtext); font-size: 16px; margin-bottom: 48px; max-width: 520px; }
+
+  .project-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 48px; transition: border-color 0.3s, box-shadow 0.3s; }
+  .project-card:hover { border-color: rgba(0,120,212,0.4); box-shadow: 0 0 40px var(--card-glow); }
+  .project-header { padding: 28px 32px 24px; display: flex; align-items: flex-start; justify-content: space-between; border-bottom: 1px solid var(--border); background: linear-gradient(180deg, var(--surface2) 0%, var(--surface) 100%); }
+  .project-header-left { display: flex; align-items: center; gap: 16px; }
+  .project-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+  .icon-blue { background: rgba(0,120,212,0.2); }
+  .icon-teal { background: rgba(0,180,216,0.2); }
+  .project-title { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+  .project-subtitle { font-size: 13px; color: var(--subtext); }
+  .project-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+  .badge { font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 20px; background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--subtext); }
+  .badge-blue { background: rgba(0,120,212,0.15); border-color: rgba(0,120,212,0.3); color: var(--blue-light); }
+  .badge-teal { background: rgba(0,180,216,0.15); border-color: rgba(0,180,216,0.3); color: var(--teal); }
+  .badge-green { background: rgba(63,185,80,0.15); border-color: rgba(63,185,80,0.3); color: var(--green); }
+
+  .kpi-row { display: grid; gap: 1px; background: var(--border); }
+  .kpi-row-4 { grid-template-columns: repeat(4, 1fr); }
+  .kpi-row-3 { grid-template-columns: repeat(3, 1fr); }
+  .kpi-card { background: var(--surface2); padding: 24px 28px; position: relative; overflow: hidden; }
+  .kpi-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; }
+  .kpi-card.kpi-blue::after { background: var(--blue); }
+  .kpi-card.kpi-teal::after { background: var(--teal); }
+  .kpi-card.kpi-green::after { background: var(--green); }
+  .kpi-card.kpi-yellow::after { background: var(--yellow); }
+  .kpi-card.kpi-purple::after { background: var(--purple); }
+  .kpi-label { font-size: 12px; font-weight: 600; color: var(--subtext); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+  .kpi-value { font-size: 30px; font-weight: 800; letter-spacing: -1px; margin-bottom: 6px; }
+  .kpi-delta { font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 12px; }
+  .delta-up { color: var(--green); background: rgba(63,185,80,0.12); }
+  .delta-down { color: var(--red); background: rgba(248,81,73,0.12); }
+
+  .chart-grid { display: grid; gap: 1px; background: var(--border); }
+  .chart-grid-2 { grid-template-columns: 1fr 1fr; }
+  .chart-grid-3 { grid-template-columns: 2fr 1fr; }
+  .chart-grid-3b { grid-template-columns: 1fr 2fr; }
+  .chart-panel { background: var(--surface); padding: 28px 28px 20px; }
+  .chart-panel-title { font-size: 13px; font-weight: 700; color: var(--subtext); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .chart-panel-subtitle { font-size: 11px; color: rgba(139,148,158,0.6); margin-bottom: 20px; }
+  .chart-wrap { position: relative; }
+
+  .filter-bar { display: flex; align-items: center; gap: 12px; padding: 16px 32px; background: var(--surface2); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  .filter-label { font-size: 12px; color: var(--subtext); font-weight: 600; margin-right: 4px; }
+  .filter-btn { background: transparent; border: 1px solid var(--border); color: var(--subtext); padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.18s; font-family: inherit; }
+  .filter-btn:hover { border-color: var(--blue); color: var(--blue-light); }
+  .filter-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .filter-sep { width: 1px; height: 20px; background: var(--border); margin: 0 4px; }
+
+  .insight-box { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; background: rgba(0,120,212,0.08); border-left: 3px solid var(--blue); border-radius: 0 8px 8px 0; margin-top: 20px; }
+  .insight-icon { font-size: 16px; margin-top: 1px; }
+  .insight-text { font-size: 13px; color: var(--subtext); line-height: 1.6; }
+  .insight-text strong { color: var(--text); }
+
+  #skills { padding-top: 60px; }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .skill-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; transition: border-color 0.2s, transform 0.2s; }
+  .skill-card:hover { border-color: rgba(0,120,212,0.4); transform: translateY(-2px); }
+  .skill-card-icon { font-size: 28px; margin-bottom: 12px; }
+  .skill-card-title { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+  .skill-card-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .skill-tag { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 4px; background: rgba(255,255,255,0.06); color: var(--subtext); }
+
+  .skill-bars { display: flex; flex-direction: column; gap: 16px; }
+  .skill-bar-item {}
+  .skill-bar-top { display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .skill-bar-name { font-size: 13px; font-weight: 600; color: var(--text); }
+  .skill-bar-pct { font-size: 12px; color: var(--subtext); }
+  .skill-bar-track { height: 6px; background: var(--surface2); border-radius: 3px; overflow: hidden; }
+  .skill-bar-fill { height: 100%; border-radius: 3px; transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1); width: 0; }
+
+  #contact { padding: 60px 48px 100px; max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr; gap: 80px; align-items: center; }
+  .about-label { color: var(--blue-light); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .about-label::before { content: ''; display: block; width: 20px; height: 2px; background: var(--blue-light); }
+  .about-title { font-size: 32px; font-weight: 800; letter-spacing: -0.8px; margin-bottom: 20px; line-height: 1.3; }
+  .about-body { font-size: 15px; color: var(--subtext); line-height: 1.8; margin-bottom: 32px; }
+  .contact-links { display: flex; flex-direction: column; gap: 12px; }
+  .contact-link { display: flex; align-items: center; gap: 14px; padding: 16px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; text-decoration: none; color: var(--text); font-size: 14px; font-weight: 500; transition: all 0.2s; }
+  .contact-link:hover { border-color: var(--blue); transform: translateX(4px); }
+  .contact-link-icon { font-size: 20px; }
+  .contact-link-sub { font-size: 11px; color: var(--subtext); margin-top: 2px; }
+
+  footer { text-align: center; padding: 32px; border-top: 1px solid var(--border); color: var(--subtext); font-size: 13px; }
+  .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-up.visible { opacity: 1; transform: none; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--surface2); border-radius: 3px; }
+  canvas { max-width: 100%; }
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; } .nav-links { display: none; }
+    .hero { flex-direction: column; gap: 40px; padding: 120px 24px 60px; }
+    .hero h1 { font-size: 36px; } section { padding: 60px 24px; }
+    .kpi-row-4 { grid-template-columns: repeat(2, 1fr); }
+    .chart-grid-2, .chart-grid-3, .chart-grid-3b { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    #contact { grid-template-columns: 1fr; gap: 40px; padding: 40px 24px 60px; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">Eden Funk</div>
+  <div class="nav-links"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Hire Me</button>
+</nav>
+<div class="hero fade-up visible">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Available for hire · NYC · Hybrid</div>
+    <h1>Turning Data Into<br><span>Decisions</span></h1>
+    <p class="hero-sub">Business Intelligence analyst specializing in Power BI, SQL, and Python. I build dashboards that tell stories and drive measurable outcomes.</p>
+    <div class="hero-btns"><a href="#projects" class="btn-primary">View Dashboards</a><a href="#contact" class="btn-ghost">Get in Touch</a></div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item"><div class="stat-num">2</div><div class="stat-label">Projects</div></div>
+    <div class="stat-item"><div class="stat-num">8</div><div class="stat-label">Dashboards Built</div></div>
+    <div class="stat-item"><div class="stat-num">SQL<br>Python<br>Power BI</div><div class="stat-label">Core Stack</div></div>
+  </div>
+</div>
+<section id="projects">
+  <div class="section-tag">Portfolio</div>
+  <h2 class="section-title">Live Dashboard Projects</h2>
+  <p class="section-desc">Interactive analytics built with real-world datasets. Each project demonstrates end-to-end BI workflow from data modeling to insight delivery.</p>
+  <div class="project-card">
+    <div class="project-header">
+      <div class="project-header-left"><div class="project-icon icon-blue">🛒</div><div><div class="project-title">E-Commerce Sales Analytics</div><div class="project-subtitle">12-month performance dashboard · Global Retail Dataset</div></div></div>
+      <div class="project-badges"><span class="badge badge-blue">Power BI</span><span class="badge badge-teal">SQL</span><span class="badge badge-green">Python</span><span class="badge">DAX</span></div>
+    </div>
+    <div class="filter-bar">
+      <span class="filter-label">Time Period:</span>
+      <button class="filter-btn" onclick="setEcomFilter(this,'Q1')">Q1</button><button class="filter-btn" onclick="setEcomFilter(this,'Q2')">Q2</button><button class="filter-btn" onclick="setEcomFilter(this,'Q3')">Q3</button><button class="filter-btn" onclick="setEcomFilter(this,'Q4')">Q4</button><button class="filter-btn active" onclick="setEcomFilter(this,'ALL')">Full Year</button>
+      <div class="filter-sep"></div>
+      <span class="filter-label">Region:</span>
+      <button class="filter-btn active" onclick="setRegion(this,'ALL')">All Regions</button><button class="filter-btn" onclick="setRegion(this,'NA')">North America</button><button class="filter-btn" onclick="setRegion(this,'EU')">Europe</button><button class="filter-btn" onclick="setRegion(this,'APAC')">APAC</button>
+    </div>
+    <div class="kpi-row kpi-row-4">
+      <div class="kpi-card kpi-blue"><div class="kpi-label">Total Revenue</div><div class="kpi-value" id="kpi-revenue">$2.41M</div><span class="kpi-delta delta-up">▲ 18.4% vs prior year</span></div>
+      <div class="kpi-card kpi-teal"><div class="kpi-label">Conversion Rate</div><div class="kpi-value" id="kpi-cvr">3.82%</div><span class="kpi-delta delta-up">▲ 0.6pp vs prior year</span></div>
+      <div class="kpi-card kpi-green"><div class="kpi-label">Avg. Order Value</div><div class="kpi-value" id="kpi-aov">$127</div><span class="kpi-delta delta-up">▲ 9.2% vs prior year</span></div>
+      <div class="kpi-card kpi-yellow"><div class="kpi-label">Customer Acq. Cost</div><div class="kpi-value" id="kpi-cac">$24</div><span class="kpi-delta delta-down">▼ 11.3% (improved)</span></div>
+    </div>
+    <div class="chart-grid chart-grid-3">
+      <div class="chart-panel"><div class="chart-panel-title">Monthly Revenue Trend</div><div class="chart-panel-subtitle">2024 · All channels combined</div><div class="chart-wrap" style="height:240px"><canvas id="revenueChart"></canvas></div></div>
+      <div class="chart-panel"><div class="chart-panel-title">Revenue by Category</div><div class="chart-panel-subtitle">% of total revenue</div><div class="chart-wrap" style="height:240px"><canvas id="categoryChart"></canvas></div></div>
+    </div>
+    <div class="chart-grid chart-grid-2">
+      <div class="chart-panel"><div class="chart-panel-title">Marketing Channel Performance</div><div class="chart-panel-subtitle">Revenue attributed by acquisition channel</div><div class="chart-wrap" style="height:220px"><canvas id="channelChart"></canvas></div></div>
+      <div class="chart-panel"><div class="chart-panel-title">New vs. Returning Customer Revenue</div><div class="chart-panel-subtitle">Q1–Q4 comparison</div><div class="chart-wrap" style="height:220px"><canvas id="customerChart"></canvas></div></div>
+    </div>
+    <div style="padding: 0 28px 28px"><div class="insight-box"><div class="insight-icon">💡</div><div class="insight-text"><strong>Key Insight:</strong> Email marketing generates 34% of revenue at the lowest CAC ($18), while Paid Search drives the highest AOV ($156) but with a 2.3× higher acquisition cost. Reallocating 15% of Paid Search budget to Email could yield an estimated <strong>+$180K incremental revenue</strong> annually.</div></div></div>
+  </div>
+  <div class="project-card">
+    <div class="project-header">
+      <div class="project-header-left"><div class="project-icon icon-teal">🏭</div><div><div class="project-title">Supply Chain & Operations Intelligence</div><div class="project-subtitle">Logistics performance dashboard · Multi-supplier network</div></div></div>
+      <div class="project-badges"><span class="badge badge-blue">Power BI</span><span class="badge badge-teal">SQL Server</span><span class="badge badge-green">Python</span><span class="badge">DAX</span><span class="badge">ETL</span></div>
+    </div>
+    <div class="filter-bar">
+      <span class="filter-label">View:</span>
+      <button class="filter-btn active" onclick="setScFilter(this,'overview')">Overview</button><button class="filter-btn" onclick="setScFilter(this,'supplier')">By Supplier</button><button class="filter-btn" onclick="setScFilter(this,'product')">By Product</button>
+      <div class="filter-sep"></div>
+      <span class="filter-label">Period:</span>
+      <button class="filter-btn active" onclick="setScPeriod(this,'2024')">2024</button><button class="filter-btn" onclick="setScPeriod(this,'H2')">H2 Only</button><button class="filter-btn" onclick="setScPeriod(this,'H1')">H1 Only</button>
+    </div>
+    <div class="kpi-row kpi-row-4">
+      <div class="kpi-card kpi-green"><div class="kpi-label">On-Time Delivery</div><div class="kpi-value">94.2%</div><span class="kpi-delta delta-up">▲ 3.1pp vs target</span></div>
+      <div class="kpi-card kpi-blue"><div class="kpi-label">Inventory Turnover</div><div class="kpi-value">8.3×</div><span class="kpi-delta delta-up">▲ 12% vs prior year</span></div>
+      <div class="kpi-card kpi-teal"><div class="kpi-label">Avg. Fulfillment Time</div><div class="kpi-value">2.4 days</div><span class="kpi-delta delta-up">▼ 0.8 days improved</span></div>
+      <div class="kpi-card kpi-yellow"><div class="kpi-label">Cost per Unit Shipped</div><div class="kpi-value">$12.50</div><span class="kpi-delta delta-down">▲ $0.80 vs target</span></div>
+    </div>
+    <div class="chart-grid chart-grid-2">
+      <div class="chart-panel"><div class="chart-panel-title">On-Time Delivery Rate — Monthly</div><div class="chart-panel-subtitle">% of orders delivered on or before promised date</div><div class="chart-wrap" style="height:230px"><canvas id="deliveryChart"></canvas></div></div>
+      <div class="chart-panel"><div class="chart-panel-title">Supplier Performance Score</div><div class="chart-panel-subtitle">Composite score: quality + lead time + fulfillment rate</div><div class="chart-wrap" style="height:230px"><canvas id="supplierChart"></canvas></div></div>
+    </div>
+    <div class="chart-grid chart-grid-3b">
+      <div class="chart-panel"><div class="chart-panel-title">Inventory by Category</div><div class="chart-panel-subtitle">Units on hand vs. reorder threshold</div><div class="chart-wrap" style="height:220px"><canvas id="inventoryChart"></canvas></div></div>
+      <div class="chart-panel"><div class="chart-panel-title">Order Volume vs. Fulfillment Time</div><div class="chart-panel-subtitle">Weekly order volume and avg. days to ship</div><div class="chart-wrap" style="height:220px"><canvas id="volumeChart"></canvas></div></div>
+    </div>
+    <div style="padding: 0 28px 28px"><div class="insight-box"><div class="insight-icon">💡</div><div class="insight-text"><strong>Key Insight:</strong> Supplier C consistently underperforms on lead time (avg. 6.2 days vs 3.8-day network average), contributing to 62% of late deliveries in Q3. Renegotiating SLAs or diversifying to Supplier A/B could reduce late deliveries by an estimated <strong>40% and save $95K/year</strong> in expediting costs.</div></div></div>
+  </div>
+</section>
+<section id="skills">
+  <div class="section-tag">Capabilities</div>
+  <h2 class="section-title">Technical Skills</h2>
+  <p class="section-desc">Full-stack BI toolkit from data ingestion to executive-ready visualization.</p>
+  <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: start;">
+    <div class="skills-grid" style="grid-template-columns: repeat(2, 1fr);">
+      <div class="skill-card"><div class="skill-card-icon">📊</div><div class="skill-card-title">Visualization</div><div class="skill-card-tags"><span class="skill-tag">Power BI</span><span class="skill-tag">Tableau</span><span class="skill-tag">DAX</span><span class="skill-tag">Power Query</span></div></div>
+      <div class="skill-card"><div class="skill-card-icon">🗄️</div><div class="skill-card-title">Data Engineering</div><div class="skill-card-tags"><span class="skill-tag">SQL</span><span class="skill-tag">PostgreSQL</span><span class="skill-tag">SQL Server</span><span class="skill-tag">ETL Pipelines</span></div></div>
+      <div class="skill-card"><div class="skill-card-icon">🐍</div><div class="skill-card-title">Programming</div><div class="skill-card-tags"><span class="skill-tag">Python</span><span class="skill-tag">pandas</span><span class="skill-tag">NumPy</span><span class="skill-tag">Matplotlib</span></div></div>
+      <div class="skill-card"><div class="skill-card-icon">☁️</div><div class="skill-card-title">Cloud & Tools</div><div class="skill-card-tags"><span class="skill-tag">Azure</span><span class="skill-tag">Excel</span><span class="skill-tag">Git</span><span class="skill-tag">Jira</span></div></div>
+    </div>
+    <div>
+      <div style="font-size:13px;font-weight:700;color:var(--subtext);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:24px;">Proficiency</div>
+      <div class="skill-bars" id="skillBars">
+        <div class="skill-bar-item"><div class="skill-bar-top"><span class="skill-bar-name">SQL</span><span class="skill-bar-pct">92%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" style="background:var(--blue)" data-pct="92"></div></div></div>
+        <div class="skill-bar-item"><div class="skill-bar-top"><span class="skill-bar-name">Power BI / DAX</span><span class="skill-bar-pct">88%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" style="background:var(--teal)" data-pct="88"></div></div></div>
+        <div class="skill-bar-item"><div class="skill-bar-top"><span class="skill-bar-name">Python (pandas, viz)</span><span class="skill-bar-pct">82%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" style="background:var(--green)" data-pct="82"></div></div></div>
+        <div class="skill-bar-item"><div class="skill-bar-top"><span class="skill-bar-name">Data Modeling</span><span class="skill-bar-pct">79%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" style="background:var(--yellow)" data-pct="79"></div></div></div>
+        <div class="skill-bar-item"><div class="skill-bar-top"><span class="skill-bar-name">Excel / Power Query</span><span class="skill-bar-pct">90%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" style="background:var(--purple)" data-pct="90"></div></div></div>
+        <div class="skill-bar-item"><div class="skill-bar-top"><span class="skill-bar-name">Azure / Cloud</span><span class="skill-bar-pct">65%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" style="background:#e3b341" data-pct="65"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div id="contact">
+  <div>
+    <div class="about-label">Let's Connect</div>
+    <div class="about-title">Open to BI & Analytics Roles in NYC</div>
+    <p class="about-body">I'm an entry-level Business Intelligence analyst with a strong foundation in data modeling, DAX, SQL, and Python. I'm passionate about building dashboards that drive decisions — not just display data. Currently targeting hybrid roles in NYC with a focus on finance, tech, and operations analytics.</p>
+    <div style="display:flex;gap:20px;flex-wrap:wrap;">
+      <div style="text-align:center;padding:16px 24px;background:var(--surface);border:1px solid var(--border);border-radius:10px;"><div style="font-size:22px;font-weight:800;color:var(--blue-light)">NYC</div><div style="font-size:11px;color:var(--subtext);margin-top:2px">Location</div></div>
+      <div style="text-align:center;padding:16px 24px;background:var(--surface);border:1px solid var(--border);border-radius:10px;"><div style="font-size:22px;font-weight:800;color:var(--green)">Open</div><div style="font-size:11px;color:var(--subtext);margin-top:2px">Status</div></div>
+      <div style="text-align:center;padding:16px 24px;background:var(--surface);border:1px solid var(--border);border-radius:10px;"><div style="font-size:22px;font-weight:800;color:var(--teal)">Hybrid</div><div style="font-size:11px;color:var(--subtext);margin-top:2px">Work Style</div></div>
+    </div>
+  </div>
+  <div class="contact-links">
+    <a href="mailto:edenfunkk@gmail.com" class="contact-link"><span class="contact-link-icon">✉️</span><div><div>edenfunkk@gmail.com</div><div class="contact-link-sub">Best way to reach me</div></div></a>
+    <a href="https://linkedin.com/in/edenfunk" target="_blank" class="contact-link"><span class="contact-link-icon">💼</span><div><div>LinkedIn Profile</div><div class="contact-link-sub">linkedin.com/in/edenfunk</div></div></a>
+    <a href="https://github.com/eefunk" target="_blank" class="contact-link"><span class="contact-link-icon">🐙</span><div><div>GitHub</div><div class="contact-link-sub">SQL queries, Python notebooks, data projects</div></div></a>
+    <div class="contact-link" style="cursor:default;"><span class="contact-link-icon">📍</span><div><div>New York City, NY</div><div class="contact-link-sub">Available immediately · Hybrid preferred</div></div></div>
+  </div>
+</div>
+<footer><p>Built by Eden Funk · Business Intelligence Portfolio · 2026</p></footer>
+<script>
+Chart.defaults.color='#8b949e';
+Chart.defaults.font.family='Inter,-apple-system,sans-serif';
+Chart.defaults.font.size=11;
+const BLUE='#0078d4',TEAL='#00b4d8',GREEN='#3fb950',YELLOW='#e3b341',RED='#f85149',PURPLE='#bc8cff';
+function makeGradient(ctx,color,a1=0.35,a2=0){const g=ctx.createLinearGradient(0,0,0,300);const hex=color.replace('#','');const r=parseInt(hex.substr(0,2),16),gv=parseInt(hex.substr(2,2),16),b=parseInt(hex.substr(4,2),16);g.addColorStop(0,`rgba(${r},${gv},${b},${a1})`);g.addColorStop(1,`rgba(${r},${gv},${b},${a2})`);return g;}
+const revCtx=document.getElementById('revenueChart').getContext('2d');
+const revData=[148,162,175,188,195,210,224,235,218,242,256,268];
+const revChart=new Chart(revCtx,{type:'line',data:{labels:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],datasets:[{data:revData,borderColor:BLUE,backgroundColor:makeGradient(revCtx,BLUE),borderWidth:2.5,tension:0.4,fill:true,pointBackgroundColor:BLUE,pointRadius:3,pointHoverRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#161b22',borderColor:'rgba(255,255,255,0.1)',borderWidth:1,titleColor:'#e6edf3',bodyColor:'#8b949e',padding:12,callbacks:{label:ctx=>' $'+ctx.parsed.y+'K'}}},scales:{x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#8b949e'}},y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#8b949e',callback:v=>'$'+v+'K'}}}}});
+new Chart(document.getElementById('categoryChart').getContext('2d'),{type:'doughnut',data:{labels:['Electronics','Apparel','Home & Garden','Beauty','Sports'],datasets:[{data:[35,26,20,12,7],backgroundColor:[BLUE,TEAL,GREEN,YELLOW,PURPLE],borderWidth:0,hoverOffset:8}]},options:{responsive:true,maintainAspectRatio:false,cutout:'68%',plugins:{legend:{position:'right',labels:{color:'#8b949e',boxWidth:10,padding:12,font:{size:11}}},tooltip:{backgroundColor:'#161b22',borderColor:'rgba(255,255,255,0.1)',borderWidth:1,callbacks:{label:ctx=>` ${ctx.label}: ${ctx.parsed}%`}}}}});
+new Chart(document.getElementById('channelChart').getContext('2d'),{type:'bar',data:{labels:['Email','Paid Search','Organic SEO','Social Media','Direct'],datasets:[{data:[820,610,480,310,190],backgroundColor:[BLUE,TEAL,GREEN,YELLOW,PURPLE],borderRadius:5,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#161b22',borderColor:'rgba(255,255,255,0.1)',borderWidth:1,callbacks:{label:ctx=>' $'+ctx.parsed.y+'K'}}},scales:{x:{grid:{display:false},ticks:{color:'#8b949e'}},y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#8b949e',callback:v=>'$'+v+'K'}}}}});
+new Chart(document.getElementById('customerChart').getContext('2d'),{type:'bar',data:{labels:['Q1','Q2','Q3','Q4'],datasets:[{label:'New Customers',data:[285,320,345,410],backgroundColor:BLUE,borderRadius:4,borderSkipped:false},{label:'Returning Customers',data:[195,235,278,340],backgroundColor:TEAL,borderRadius:4,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#8b949e',boxWidth:10,padding:12}},tooltip:{backgroundColor:'#161b22',borderColor:'rgba(255,255,255,0.1)',borderWidth:1,callbacks:{label:ctx=>` ${ctx.dataset.label}: $${ctx.parsed.y}K`}}},scales:{x:{grid:{display:false},ticks:{color:'#8b949e'}},y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#8b949e',callback:v=>'$'+v+'K'}}}}});
+const delCtx=document.getElementById('deliveryChart').getContext('2d');
+new Chart(delCtx,{type:'line',data:{labels:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],datasets:[{label:'On-Time Delivery %',data:[91.2,92.4,93.1,93.8,94.6,95.1,94.9,95.4,93.2,94.8,95.2,96.1],borderColor:GREEN,backgroundColor:makeGradient(delCtx,GREEN,0.25),borderWidth:2.5,tension:0.4,fill:true,pointBackgroundColor:GREEN,pointRadius:3,pointHoverRadius:6},{label:'Target (91%)',data:Array(12).fill(91),borderColor:'rgba(248,81,73,0.6)',borderDash:[5,5],borderWidth:1.5,tension:0,fill:false,pointRadius:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#8b949e',boxWidth:10,padding:12}},tooltip:{backgroundColor:'#161b22',borderColor:'rgba(255,255,255,0.1)',borderWidth:1,callbacks:{label:ctx=>` ${ctx.dataset.label}: ${ctx.parsed.y}%`}}},scales:{x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#8b949e'}},y:{min:88,max:98,grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#8b949e',callback:v=>v+'%'}}}}});
+new Chart(document.getElementById('supplierChart').getContext('2d'),{type:'bar',data:{labels:['Supplier A','Supplier B','Supplier C','Supplier D','Supplier E'],datasets:[{data:[94,88,71,82,90],backgroundColor:[GREEN,BLUE,RED,YELLOW,TEAL],borderRadius:5,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#161b22',borderColor:'rgba(255,255,255,0.1)',borderWidth:1,callbacks:{label:ctx=>` Score: ${ctx.parsed.x}/100`}}},scales:{x:{min:0,max:100,grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#8b949e'}},y:{grid:{display:false},ticks:{color:'#8b949e'}}}}});
+new Chart(document.getElementById('inventoryChart').getContext('2d'),{type:'bar',data:{labels:['Electronics','Apparel','Home','Beauty','Sports'],datasets:[{label:'On Hand',data:[1240,3200,980,2100,760],backgroundColor:TEAL,borderRadius:4,borderSkipped:false},{label:'Reorder Point',data:[400,800,300,600,200],backgroundColor:'rgba(248,81,73,0.5)',borderRadius:4,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#8b949e',boxWidth:10,padding:10}},tooltip:{backgroundColor:'#161b22',borderColor:'rgba(255,255,255,0.1)',borderWidth:1}},scales:{x:{grid:{display:false},ticks:{color:'#8b949e'}},y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#8b949e'}}}}});
+const volCtx=document.getElementById('volumeChart').getContext('2d');
+new Chart(volCtx,{type:'line',data:{labels:['W1','W2','W3','W4','W5','W6','W7','W8','W9','W10','W11','W12'],datasets:[{label:'Order Volume',data:[840,920,1050,980,1120,1200,1180,1050,1350,1280,1420,1380],borderColor:BLUE,backgroundColor:makeGradient(volCtx,BLUE,0.2),borderWidth:2,tension:0.4,fill:true,yAxisID:'y',pointRadius:2,pointHoverRadius:5},{label:'Fulfillment Days',data:[3.2,3.0,2.9,3.1,2.8,2.7,2.5,2.8,2.4,2.3,2.2,2.1],borderColor:YELLOW,borderWidth:2,tension:0.4,fill:false,yAxisID:'y2',pointRadius:2,pointHoverRadius:5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#8b949e',boxWidth:10,padding:12}},tooltip:{backgroundColor:'#161b22',borderColor:'rgba(255,255,255,0.1)',borderWidth:1}},scales:{x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#8b949e'}},y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#8b949e'},position:'left'},y2:{grid:{display:false},ticks:{color:YELLOW,callback:v=>v+'d'},position:'right'}}}}});
+function setEcomFilter(el,period){el.closest('.filter-bar').querySelectorAll('.filter-btn').forEach((b,i)=>{if(i<=4)b.classList.remove('active')});el.classList.add('active');const data={Q1:[148,162,175,null,null,null,null,null,null,null,null,null],Q2:[null,null,null,188,195,210,null,null,null,null,null,null],Q3:[null,null,null,null,null,null,224,235,218,null,null,null],Q4:[null,null,null,null,null,null,null,null,null,242,256,268],ALL:[148,162,175,188,195,210,224,235,218,242,256,268]};revChart.data.datasets[0].data=data[period];revChart.update('active');const totals={Q1:'$485K',Q2:'$593K',Q3:'$677K',Q4:'$766K',ALL:'$2.41M'};document.getElementById('kpi-revenue').textContent=totals[period];}
+function setRegion(el,r){const bar=el.closest('.filter-bar');bar.querySelectorAll('.filter-btn').forEach((b,i)=>{if(i>=6)b.classList.remove('active')});el.classList.add('active');}
+function setScFilter(el,v){el.closest('.filter-bar').querySelectorAll('.filter-btn').forEach((b,i)=>{if(i<=2)b.classList.remove('active')});el.classList.add('active');}
+function setScPeriod(el,p){const bar=el.closest('.filter-bar');bar.querySelectorAll('.filter-btn').forEach((b,i)=>{if(i>=4)b.classList.remove('active')});el.classList.add('active');}
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');}});},{threshold:0.1});
+document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
+document.querySelectorAll('.project-card').forEach(el=>{el.classList.add('fade-up');observer.observe(el);});
+let barsAnimated=false;
+function animateBars(){if(barsAnimated)return;barsAnimated=true;document.querySelectorAll('.skill-bar-fill').forEach(bar=>{const pct=bar.dataset.pct;setTimeout(()=>{bar.style.width=pct+'%';},200);});}
+const skillsObs=new IntersectionObserver((entries)=>{if(entries[0].isIntersecting)animateBars();},{threshold:0.3});
+skillsObs.observe(document.getElementById('skills'));
+</script>
+</body>
+</html>
